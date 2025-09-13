@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GameSearchAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class InitialCreateRenamedDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "GameRecommendations",
+                name: "GameEntity",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -24,7 +24,7 @@ namespace GameSearchAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GameRecommendations", x => x.Id);
+                    table.PrimaryKey("PK_GameEntity", x => x.Id);
                 });
         }
 
@@ -32,7 +32,7 @@ namespace GameSearchAPI.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "GameRecommendations");
+                name: "GameEntity");
         }
     }
 }

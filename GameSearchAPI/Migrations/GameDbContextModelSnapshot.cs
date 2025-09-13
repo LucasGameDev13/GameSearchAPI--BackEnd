@@ -22,16 +22,19 @@ namespace GameSearchAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("GameSearchAPI.Models.GameRecommendation", b =>
+            modelBuilder.Entity("GameSearchAPI.Models.GameEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("ExternalGameId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("GameUrl")
                         .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("character varying(300)");
+                        .HasMaxLength(400)
+                        .HasColumnType("character varying(400)");
 
                     b.Property<string>("Genre")
                         .IsRequired()
@@ -43,17 +46,20 @@ namespace GameSearchAPI.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<double>("RamMemory")
+                        .HasColumnType("double precision");
+
                     b.Property<DateTime>("RecommendationDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                        .HasMaxLength(400)
+                        .HasColumnType("character varying(400)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("GameRecommendations");
+                    b.ToTable("GameEntity");
                 });
 #pragma warning restore 612, 618
         }

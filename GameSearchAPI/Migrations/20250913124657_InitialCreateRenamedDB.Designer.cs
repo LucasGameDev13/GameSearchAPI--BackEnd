@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GameSearchAPI.Migrations
 {
     [DbContext(typeof(GameDbContext))]
-    [Migration("20250912000933_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20250913124657_InitialCreateRenamedDB")]
+    partial class InitialCreateRenamedDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace GameSearchAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("GameSearchAPI.Models.GameRecommendation", b =>
+            modelBuilder.Entity("GameSearchAPI.Models.GameEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -56,7 +56,7 @@ namespace GameSearchAPI.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("GameRecommendations");
+                    b.ToTable("GameEntity");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,22 +1,27 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GameSearchAPI.Models
 {
-    public class GameRecommendation
+    [Table("GameEntity")]
+    public class GameEntity
     {
         [Key]
         public Guid Id { get; set; }
-        [MaxLength(200)]
+        public int ExternalGameId { get; set; }
+
+        [MaxLength(400)]
         public string Title { get; set; }
         [MaxLength(200)]
         public string Genre { get; set; }
         [MaxLength(200)]
         public string Platform { get; set; }
+        public double RamMemory { get; set; }
         public DateTime RecommendationDate { get; set; }
-        [MaxLength(300)]
+        [MaxLength(400)]
         public string GameUrl { get; set; }
 
-        public GameRecommendation()
+        public GameEntity()
         {
             this.Id = Guid.NewGuid();
             RecommendationDate = DateTime.UtcNow;

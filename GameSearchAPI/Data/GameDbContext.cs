@@ -9,6 +9,6 @@ namespace GameSearchAPI.Data
         {
 
         }
-        public DbSet<GameRecommendation> GameRecommendations { get; set; }
+        public DbSet<GameEntity> GameEntities { get; set; }
     }
 }
