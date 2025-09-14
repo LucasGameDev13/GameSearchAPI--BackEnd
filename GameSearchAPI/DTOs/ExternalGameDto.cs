@@ -2,7 +2,6 @@
 
 namespace GameSearchAPI.DTOs
 {
-    // DTO que representa um jogo retornado pela API externa
     public class ExternalGameDto
     {
         [JsonPropertyName("id")]

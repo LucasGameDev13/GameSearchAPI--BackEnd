@@ -4,6 +4,7 @@ namespace GameSearchAPI.Interfaces
 {
     public interface IExternalGameApiService
     {
-        Task<ExternalGameDto> GetOneGameAsync();
+        Task<GameResponseDto> GetRandomGame();
+        Task<GameResponseDto> GetGameByFilter(GameRequestDto filters);
     }
 }

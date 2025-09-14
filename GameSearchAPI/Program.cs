@@ -24,7 +24,7 @@ builder.Services.AddHttpClient<IExternalGameApiService, ExternalGameApiService>(
     client.BaseAddress = new Uri(baseUrl.EndsWith("/") ? baseUrl : baseUrl + "/");
     client.DefaultRequestHeaders.Accept.Clear();
     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-    client.DefaultRequestHeaders.Add("User-Agent", "CSharpApp"); // evita HTML de erro
+    client.DefaultRequestHeaders.Add("User-Agent", "CSharpApp");
 });
 
 

@@ -1,4 +1,5 @@
 ﻿using GameSearchAPI.Data;
+using GameSearchAPI.DTOs;
 using GameSearchAPI.Interfaces;
 using GameSearchAPI.Models;
 using Microsoft.EntityFrameworkCore;
@@ -14,17 +15,38 @@ namespace GameSearchAPI.Services
             _context = context;
         }
 
-        public async Task<List<GameEntity>> GetAllAsync()
+        public async Task<List<GameResponseDto>> GetAllGamesSaved()
         {
-            return await _context.GameEntities.ToListAsync();
+            return await _context.GameEntities
+               .Select(g => new GameResponseDto
+               {
+                   Title = g.Title,
+                   Genre = g.Genre,
+                   Platform = g.Platform,
+                   RamMemory = g.RamMemory,
+                   GameUrl = g.GameUrl,
+                   RecommendationDate = g.RecommendationDate
+               })
+               .ToListAsync();
         }
 
 
-        public async Task<GameEntity> AddAsync(GameEntity game)
+        public async Task<GameResponseDto> SaveGameInfos(GameEntity game)
         {
             _context.GameEntities.Add(game);
             await _context.SaveChangesAsync();
-            return game;
+
+            return new GameResponseDto
+            {
+                Title = game.Title,
+                Genre = game.Genre,
+                Platform = game.Platform,
+                RamMemory = game.RamMemory,
+                GameUrl = game.GameUrl,
+                RecommendationDate = game.RecommendationDate
+            };
         }
+
+
     }
 }

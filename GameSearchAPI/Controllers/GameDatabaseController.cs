@@ -16,23 +16,12 @@ namespace GameSearchAPI.Controllers
             _service = service;
         }
 
-        //This method will return all the games I've saves
         [HttpGet]
         public async Task<IActionResult> GetAllGames()
         {
-            var games = await _service.GetAllAsync();
+            var games = await _service.GetAllGamesSaved();
 
-            var response = games.Select(g => new GameResponseDto
-            {
-                Title = g.Title,
-                Genre = g.Genre,
-                Platform = g.Platform,
-                RamMemory = g.RamMemory,
-                GameUrl = g.GameUrl,
-                RecommendationDate = g.RecommendationDate
-            }); 
-
-            return Ok(response);
+            return Ok(games);
         }
     }
 }

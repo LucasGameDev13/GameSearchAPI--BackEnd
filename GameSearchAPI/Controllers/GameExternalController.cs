@@ -10,44 +10,38 @@ namespace GameSearchAPI.Controllers
      public class GameExternalController : ControllerBase
     {
         private readonly IExternalGameApiService _externalService;
-        private readonly IGameDatabaseService _databaseService;
 
-        public GameExternalController(IExternalGameApiService externalService, IGameDatabaseService databaseService)
+        public GameExternalController(IExternalGameApiService externalService)
         {
             _externalService = externalService;
-            _databaseService = databaseService;
         }
+
+
 
         [HttpGet("Recommend")]
         public async Task<IActionResult> GetOneGame()
         {
-            var externalGame = await _externalService.GetOneGameAsync();
-
-            if (externalGame == null)
-                return NotFound("Nenhum jogo encontrado na API externa.");
-
-            var entity = new GameEntity
-            {
-                ExternalGameId = externalGame.Id,
-                Title = externalGame.Title,
-                Genre = externalGame.Genre,
-                Platform = externalGame.Platform,
-                RamMemory = externalGame.RamMemory,
-                GameUrl = externalGame.GameUrl
-            };
-
-            var _saveGameEntity = await _databaseService.AddAsync(entity);
-
-            var response = new GameResponseDto
-            {
-                Title = _saveGameEntity.Title,
-                Genre = _saveGameEntity.Genre,
-                Platform = _saveGameEntity.Platform,
-                GameUrl = _saveGameEntity.GameUrl,
-                RecommendationDate = _saveGameEntity.RecommendationDate
-            };
-
-            return Ok(response);
+            var game = await _externalService.GetRandomGame();
+            if (game == null) return NotFound("Nenhum jogo encontrado na API externa.");
+            return Ok(game);
         }
+
+
+
+        [HttpPost("Search")]
+        public async Task<IActionResult> GetGameByFilters([FromBody] GameRequestDto filters)
+        {
+            if (filters.Genres == null || !filters.Genres.Any(g => !string.IsNullOrWhiteSpace(g)))
+                return BadRequest("É necessário informar pelo menos um gênero válido.");
+
+            var game = await _externalService.GetGameByFilter(filters);
+            if (game == null) return NotFound("Nenhum jogo encontrado para os filtros informados.");
+
+            return Ok(game);
+        }
+
     }
+
 }
+    
+
