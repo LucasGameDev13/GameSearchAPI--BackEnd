@@ -35,11 +35,11 @@ Siga os passos abaixo para baixar, configurar e executar a API localmente:
 2. Clone o repositório do projeto com o comando:
 
    ```bash
-   git clone ____
+   git clone https://github.com/LucasGameDev13/GameSearchAPI--BackEnd.git
 
    ```
 
-3. Acesse a pasta do projeto com o comando: cd \_\_\_\_
+3. Acesse a pasta do projeto com o comando: cd ~/Desktop/GameSearchAPI
    Esse comando é necessário caso queira executar comandos do terminal, como commit, branch ou pull.
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////
