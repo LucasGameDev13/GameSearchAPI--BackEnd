@@ -17,6 +17,8 @@ namespace GameSearchAPI.Services
 
         public async Task<List<GameResponseDto>> GetAllGamesSaved()
         {
+            //Return all games saved in the database into a list
+
             return await _context.GameEntities
                .Select(g => new GameResponseDto
                {
@@ -33,6 +35,8 @@ namespace GameSearchAPI.Services
 
         public async Task<GameResponseDto> SaveGameInfos(GameEntity game)
         {
+            //Saving the game to the database
+
             _context.GameEntities.Add(game);
             await _context.SaveChangesAsync();
 

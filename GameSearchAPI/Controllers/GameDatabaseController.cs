@@ -19,9 +19,16 @@ namespace GameSearchAPI.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAllGames()
         {
-            var games = await _service.GetAllGamesSaved();
+            try
+            {
+                var games = await _service.GetAllGamesSaved();
 
-            return Ok(games);
+                return Ok(games);
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, $"Sorry, an error occurred while processing your request: {ex.Message}");
+            }
         }
     }
 }

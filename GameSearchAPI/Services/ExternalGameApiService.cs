@@ -18,6 +18,9 @@ namespace GameSearchAPI.Services
 
         public async Task<GameResponseDto> GetRandomGame()
         {
+
+            // Getting a random game from the external API
+
             var response = await _httpClient.GetAsync("games");
             response.EnsureSuccessStatusCode();
 
@@ -47,6 +50,8 @@ namespace GameSearchAPI.Services
 
         public async Task<GameResponseDto> GetGameByFilter(GameRequestDto filters)
         {
+            // Getting a game from the external API based on filters
+
             var response = await _httpClient.GetAsync("games");
             response.EnsureSuccessStatusCode();
 

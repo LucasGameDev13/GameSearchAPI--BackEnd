@@ -21,9 +21,16 @@ namespace GameSearchAPI.Controllers
         [HttpGet("Recommend")]
         public async Task<IActionResult> GetOneGame()
         {
-            var game = await _externalService.GetRandomGame();
-            if (game == null) return NotFound("Nenhum jogo encontrado na API externa.");
-            return Ok(game);
+            try
+            {
+                var game = await _externalService.GetRandomGame();
+                if (game == null) return NotFound("Sorry, any game was found!!!");
+                return Ok(game);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Sorry, an error occurred while processing your request: {ex.Message}");
+            }
         }
 
 
@@ -31,13 +38,20 @@ namespace GameSearchAPI.Controllers
         [HttpPost("Search")]
         public async Task<IActionResult> GetGameByFilters([FromBody] GameRequestDto filters)
         {
-            if (filters.Genres == null || !filters.Genres.Any(g => !string.IsNullOrWhiteSpace(g)))
-                return BadRequest("É necessário informar pelo menos um gênero válido.");
+            try
+            {
+                if (filters.Genres == null || !filters.Genres.Any(g => !string.IsNullOrWhiteSpace(g)))
+                    return BadRequest("Please enter at least one valid game genre!!!");
 
-            var game = await _externalService.GetGameByFilter(filters);
-            if (game == null) return NotFound("Nenhum jogo encontrado para os filtros informados.");
+                var game = await _externalService.GetGameByFilter(filters);
+                if (game == null) return NotFound("No games found for the given filters!!!");
 
-            return Ok(game);
+                return Ok(game);
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(500, $"Sorry, an error occurred while processing your request: {ex.Message}");
+            }
         }
 
     }
